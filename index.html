@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muscle Matrix - Premium Supplements for Fitness & Health</title>
+    <meta name="description" content="Discover premium quality supplements for fitness, muscle building, and health. Shop BCAAs, proteins, pre-workouts, and more from top brands.">
+    <meta name="keywords" content="supplements, protein, BCAA, pre-workout, fitness, muscle building, health supplements">
+    <meta name="author" content="Muscle Matrix">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://supplements-store.com/">
+    <meta property="og:title" content="Muscle Matrix - Premium Fitness Supplements">
+    <meta property="og:description" content="Discover premium quality supplements for fitness, muscle building, and health. Shop BCAAs, proteins, pre-workouts, and more.">
+    <meta property="og:image" content="https://supplements-store.com/images/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://supplements-store.com/">
+    <meta property="twitter:title" content="Muscle Matrix - Premium Fitness Supplements">
+    <meta property="twitter:description" content="Discover premium quality supplements for fitness, muscle building, and health. Shop BCAAs, proteins, pre-workouts, and more.">
+    <meta property="twitter:image" content="https://supplements-store.com/images/og-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/musclematrixlogo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/musclematrixlogo.png">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="api-client.js" as="script">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+        }
+
+        /* Skip Link for Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #DC143C;
+            color: #fff;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: 4px;
+            z-index: 1001;
+            font-weight: bold;
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #333;
+            border-radius: 50%;
+            border-top-color: #DC143C;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #999;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #000;
+            border-bottom: 2px solid #8B0000;
+            padding: 1rem clamp(0.8rem, 5vw, 2rem);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: clamp(0.9rem, 4vw, 1.4rem);
+            font-weight: bold;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .logo-img {
+            margin-right: 0.5rem;
+            width: clamp(24px, 5vw, 32px);
+            height: clamp(24px, 5vw, 32px);
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            gap: clamp(1.5rem, 3vw, 3rem);
+            margin: 0 auto;
+        }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: clamp(0.85rem, 1.5vw, 1rem);
+        }
+
+        nav a:hover {
+            color: #DC143C;
+        }
+
+        /* Cart Button in Header */
+        .cart-btn-header {
+            background: none;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-size: clamp(0.85rem, 1.5vw, 1rem);
+            position: relative;
+        }
+
+        .cart-btn-header:hover {
+            border-color: #DC143C;
+            color: #DC143C;
+        }
+
+        .cart-btn-header:focus {
+            outline: 2px solid #DC143C;
+            outline-offset: 2px;
+        }
+
+        .cart-count {
+            background: #DC143C;
+            color: #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: #1a1a1a;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #333;
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+            color: #DC143C;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #DC143C;
+        }
+
+        /* Cart Items */
+        .cart-items-list {
+            margin: 1.5rem 0;
+        }
+
+        .cart-item-row {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid #333;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: #DC143C;
+            font-weight: bold;
+        }
+
+        .qty-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qty-btn {
+            background: #333;
+            border: none;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .qty-btn:hover {
+            background: #DC143C;
+        }
+
+        .remove-btn {
+            background: #8B0000;
+            border: none;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #DC143C;
+        }
+
+        .empty-cart-msg {
+            text-align: center;
+            color: #999;
+            padding: 2rem;
+        }
+
+        /* Cart Summary */
+        .cart-summary {
+            background: #0f0f0f;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid #333;
+            padding-top: 1rem;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #DC143C;
+        }
+
+        /* Checkout Form */
+        .checkout-form {
+            display: none;
+        }
+
+        .checkout-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: #0f0f0f;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-family: inherit;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #DC143C;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #DC143C;
+            color: #fff;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #B22222;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #333;
+            color: #fff;
+            margin-right: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background: #444;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-message h3 {
+            color: #00d757;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .success-message p {
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: clamp(50vh, 100vh, 100vh);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,0.4));
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: clamp(1.5rem, 5vw, 3rem);
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 8vw, 4.5rem);
+            margin-bottom: clamp(0.8rem, 2vw, 1.5rem);
+            font-weight: bold;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .hero .highlight {
+            color: #DC143C;
+        }
+
+        .hero p {
+            font-size: clamp(0.95rem, 3vw, 1.5rem);
+            color: #ccc;
+            margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+            line-height: 1.5;
+        }
+
+        .btn-primary-hero {
+            background-color: #DC143C;
+            color: #fff;
+            padding: clamp(0.7rem, 2vw, 1.1rem) clamp(1.5rem, 4vw, 2.8rem);
+            font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 44px;
+            min-width: 100px;
+        }
+
+        .btn-primary-hero:hover {
+            background-color: #B22222;
+            transform: scale(1.05);
+        }
+
+        .btn-primary-hero:active {
+            transform: scale(0.95);
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3rem);
+            background-color: #000;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 clamp(0.5rem, 2vw, 1rem);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            margin-bottom: clamp(0.8rem, 1.5vw, 1.5rem);
+            font-weight: bold;
+            letter-spacing: -0.3px;
+        }
+
+        .divider {
+            width: clamp(60px, 10vw, 120px);
+            height: 4px;
+            background-color: #DC143C;
+            margin: 0 auto clamp(1.5rem, 2vw, 2.5rem);
+        }
+
+        /* Search Bar Styles */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: clamp(0.7rem, 1.5vw, 0.9rem) clamp(1rem, 2vw, 1.5rem);
+            font-size: clamp(0.85rem, 1.5vw, 1rem);
+            border: 2px solid #333;
+            border-radius: 8px;
+            background-color: #1a1a1a;
+            color: #fff;
+            transition: all 0.3s;
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #DC143C;
+            box-shadow: 0 0 15px rgba(220, 20, 60, 0.2);
+        }
+
+        /* Category Filter Buttons */
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+            margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+        }
+
+        .category-btn {
+            padding: clamp(0.6rem, 1.5vw, 0.8rem) clamp(1rem, 2vw, 1.5rem);
+            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+            font-weight: bold;
+            border: 2px solid #333;
+            border-radius: 25px;
+            background-color: #1a1a1a;
+            color: #ccc;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .category-btn:hover {
+            border-color: #DC143C;
+            color: #DC143C;
+            transform: translateY(-2px);
+        }
+
+        .category-btn.active {
+            background-color: #DC143C;
+            color: #fff;
+            border-color: #DC143C;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #999;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 2vw, 2rem);
+        }
+
+        .team-description {
+            text-align: center;
+            color: #ccc;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            line-height: 1.8;
+            max-width: 950px;
+            margin: 0 auto clamp(2rem, 4vw, 3rem);
+            padding: 0 clamp(0.5rem, 2vw, 1rem);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(clamp(240px, 100vw, 280px), 1fr));
+            gap: clamp(1.2rem, 2vw, 2rem);
+            margin-top: clamp(2rem, 3vw, 3rem);
+        }
+
+        .product-card {
+            width: 100%;
+            background-color: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            border-color: #DC143C;
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.3);
+        }
+
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+            height: clamp(150px, 40vw, 220px);
+            width: 100%;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: #DC143C;
+            color: #fff;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+            font-weight: bold;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: rgba(0,0,0,0.7);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            min-width: 44px;
+        }
+
+        .wishlist-btn:hover {
+            background-color: #DC143C;
+        }
+
+        .product-info {
+            padding: clamp(1rem, 2.5vw, 1.8rem);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            font-weight: bold;
+            margin-bottom: clamp(0.4rem, 1vw, 0.7rem);
+            line-height: 1.3;
+            min-height: auto;
+        }
+
+        .product-description {
+            color: #999;
+            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+            margin-bottom: clamp(0.8rem, 1.5vw, 1rem);
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: clamp(0.8rem, 1.5vw, 1rem);
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.15rem;
+        }
+
+        .star {
+            color: #DC143C;
+            font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+        }
+
+        .star.empty {
+            color: #555;
+        }
+
+        .rating-text {
+            color: #999;
+            font-size: clamp(0.75rem, 1.3vw, 0.85rem);
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+            margin-top: auto;
+            flex-wrap: wrap;
+        }
+
+        .product-price {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .add-to-cart-btn {
+            background-color: #DC143C;
+            color: #fff;
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.82rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #B22222;
+            transform: scale(1.05);
+        }
+
+        .add-to-cart-btn:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 480px) {
+            .add-to-cart-btn {
+                font-size: 0.72rem;
+                max-width: 90px;
+                padding: 6px 8px;
+            }
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3rem);
+            background: linear-gradient(to bottom, #000, #1a1a1a);
+        }
+
+        .team-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: clamp(1.5rem, 3vw, 2.5rem);
+            margin-top: clamp(2rem, 3vw, 3rem);
+        }
+
+        .team-card {
+            background-color: #1a1a1a;
+            border: 2px solid #8B0000;
+            border-radius: 12px;
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .team-card:hover {
+            border-color: #DC143C;
+            transform: scale(1.03);
+        }
+
+        .team-card-icon {
+            width: clamp(60px, 10vw, 90px);
+            height: clamp(60px, 10vw, 90px);
+            background-color: #DC143C;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .team-card-icon svg {
+            width: 50%;
+            height: 50%;
+        }
+
+        .team-card h3 {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            margin-bottom: clamp(0.8rem, 1.5vw, 1.5rem);
+        }
+
+        .team-card p {
+            color: #999;
+            font-size: clamp(0.9rem, 1.8vw, 1rem);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            border-top: 2px solid #8B0000;
+            padding: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: clamp(1.5rem, 3vw, 3rem);
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            margin-bottom: clamp(0.8rem, 1.5vw, 1.2rem);
+            font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+        }
+
+        .footer-section a:hover {
+            color: #DC143C;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: clamp(1.5rem, 2vw, 2.5rem);
+            padding-top: clamp(1.5rem, 2vw, 2.5rem);
+            border-top: 1px solid #8B0000;
+            color: #999;
+            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+        }
+
+        /* WhatsApp Button */
+        .Btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            overflow: hidden;
+            transition-duration: 0.3s;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.199);
+            background-color: #00d757;
+            text-decoration: none;
+        }
+
+        .sign {
+            width: 100%;
+            transition-duration: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sign svg {
+            width: 25px;
+        }
+
+        .sign svg path {
+            fill: white;
+        }
+
+        .text {
+            position: absolute;
+            right: 0%;
+            width: 0%;
+            opacity: 0;
+            color: white;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition-duration: 0.3s;
+        }
+
+        .Btn:hover {
+            width: 150px;
+            border-radius: 40px;
+            transition-duration: 0.3s;
+        }
+
+        .Btn:hover .sign {
+            width: 30%;
+            transition-duration: 0.3s;
+            padding-left: 10px;
+        }
+
+        .Btn:hover .text {
+            opacity: 1;
+            width: 70%;
+            transition-duration: 0.3s;
+            padding-right: 10px;
+        }
+
+        .Btn:active {
+            transform: translate(2px, 2px);
+        }
+
+        /* Chatbot Button */
+        .chatbot-btn {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            overflow: hidden;
+            transition-duration: 0.3s;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.199);
+            background-color: #DC143C;
+            text-decoration: none;
+        }
+
+        .chatbot-btn:hover {
+            width: 150px;
+            border-radius: 40px;
+            transition-duration: 0.3s;
+        }
+
+        .chatbot-btn:hover .chatbot-sign {
+            width: 30%;
+            transition-duration: 0.3s;
+            padding-left: 10px;
+        }
+
+        .chatbot-btn:hover .chatbot-text {
+            opacity: 1;
+            width: 70%;
+            transition-duration: 0.3s;
+            padding-right: 10px;
+        }
+
+        .chatbot-btn:active {
+            transform: translate(2px, 2px);
+        }
+
+        .chatbot-sign {
+            width: 100%;
+            transition-duration: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-sign svg {
+            width: 25px;
+        }
+
+        .chatbot-sign svg path {
+            fill: white;
+        }
+
+        .chatbot-text {
+            position: absolute;
+            right: 0%;
+            width: 0%;
+            opacity: 0;
+            color: white;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition-duration: 0.3s;
+        }
+
+        /* Chat Modal */
+        .chat-modal {
+            position: fixed;
+            bottom: 100px;
+            left: 20px;
+            width: 350px;
+            height: 500px;
+            background: #1a1a1a;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            border: 2px solid #DC143C;
+        }
+
+        .chat-modal.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: #DC143C;
+            color: white;
+            padding: 15px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.bot {
+            background: #333;
+            color: white;
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background: #DC143C;
+            color: white;
+            align-self: flex-end;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid #333;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #333;
+            border-radius: 20px;
+            background: #0f0f0f;
+            color: white;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .chat-input:focus {
+            border-color: #DC143C;
+        }
+
+        .chat-send {
+            background: #DC143C;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .chat-send:hover {
+            background: #B22222;
+        }
+
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-reply {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .quick-reply:hover {
+            background: #DC143C;
+        }
+
+        /* Scroll Animations */
+        .scroll-animation {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .scroll-animation.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-animation.fade-in-left {
+            transform: translateX(-50px);
+        }
+
+        .scroll-animation.fade-in-left.animate {
+            transform: translateX(0);
+        }
+
+        .scroll-animation.fade-in-right {
+            transform: translateX(50px);
+        }
+
+        .scroll-animation.fade-in-right.animate {
+            transform: translateX(0);
+        }
+
+        .scroll-animation.scale-in {
+            transform: scale(0.8);
+        }
+
+        .scroll-animation.scale-in.animate {
+            transform: scale(1);
+        }
+
+        .scroll-animation.stagger-1 { transition-delay: 0.1s; }
+        .scroll-animation.stagger-2 { transition-delay: 0.2s; }
+        .scroll-animation.stagger-3 { transition-delay: 0.3s; }
+        .scroll-animation.stagger-4 { transition-delay: 0.4s; }
+        .scroll-animation.stagger-5 { transition-delay: 0.5s; }
+        .scroll-animation.stagger-6 { transition-delay: 0.6s; }
+        .scroll-animation.stagger-7 { transition-delay: 0.7s; }
+        .scroll-animation.stagger-8 { transition-delay: 0.8s; }
+        .scroll-animation.stagger-9 { transition-delay: 0.9s; }
+
+        /* Floating animation for hero elements */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Pulse animation for buttons */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .socialContainer {
+            width: 52px;
+            height: 52px;
+            border-radius: 5px;
+            background-color: rgb(44, 44, 44);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition-duration: 0.3s;
+        }
+
+        .containerOne:hover { background-color: #d62976; }
+        .containerTwo:hover { background-color: #25f4ee; }
+        .containerThree:hover { background-color: #25d366; }
+        .containerFour:hover { background-color: green; }
+
+        .socialContainer:active {
+            transform: scale(0.9);
+        }
+
+        .socialSvg { width: 19px; }
+        .largeIcon { width: 27px; }
+        .socialSvg path { fill: rgb(255, 255, 255); }
+
+        .card {
+            display: flex;
+            flex-direction: row;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .hero {
+                min-height: 55vh;
+            }
+
+            .team-cards {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 0.8rem clamp(0.8rem, 3vw, 1.2rem);
+            }
+
+            .hero {
+                min-height: 50vh;
+            }
+
+            .team-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 100%;
+                gap: clamp(0.8rem, 1.5vw, 1rem);
+            }
+
+            .product-card {
+                margin: 0;
+                max-width: none;
+                width: 100%;
+            }
+
+            .modal {
+                width: 95%;
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .hero p {
+                font-size: 0.85rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .product-image-container {
+                height: 140px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: clamp(0.6rem, 1.5vw, 0.8rem);
+            }
+
+            .category-filters {
+                gap: 0.5rem;
+            }
+
+            .category-btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.75rem;
+            }
+
+            .chat-modal {
+                width: calc(100vw - 40px);
+                height: 400px;
+                left: 10px;
+                bottom: 80px;
+            }
+
+            .chatbot-btn {
+                bottom: 1rem;
+                left: 1rem;
+            }
+
+            .Btn {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Muscle Matrix",
+        "url": "https://supplements-store.com",
+        "logo": "https://supplements-store.com/images/logo.png",
+        "description": "Premium quality supplements for fitness, muscle building, and health",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+92 347 1666715",
+            "contactType": "customer service",
+            "email": "musclematrix3099@gmail.com"
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "PK"
+        },
+        "sameAs": [
+            "https://www.instagram.com/musclem4trix",
+            "https://www.facebook.com/supplementsstore",
+            "https://www.linkedin.com/company/supplementsstore",
+            "https://wa.me/923471666715"
+        ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#home" class="skip-link">Skip to main content</a>
+    
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="musclematrixlogo.png" alt="Muscle Matrix Logo" class="logo-img">
+                Muscle Matrix
+            </div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#team">Our Team</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="cart-btn-header" onclick="openCartModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 6h15l-1.5 9h-12z"></path>
+                    <circle cx="10" cy="20" r="1"/>
+                    <circle cx="18" cy="20" r="1"/>
+                </svg>
+                <span>Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <img src="bodybuilder.jpg" alt="Hero Background" class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="hero-content scroll-animation">
+            <h1 class="float-animation">UNLEASH YOUR <span class="highlight">POTENTIAL</span></h1>
+            <p>Premium Supplements for Peak Performance</p>
+            <button class="btn-primary-hero pulse-animation" onclick="scrollToProducts()">SHOP NOW</button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title scroll-animation">OUR <span class="highlight">PRODUCTS</span></h2>
+            <div class="divider scroll-animation"></div>
+            <p class="team-description scroll-animation">Shop our carefully curated selection of premium supplements</p>
+            <div class="search-container scroll-animation">
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput" 
+                    placeholder="Search products by name..."
+                >
+            </div>
+            <div class="category-filters scroll-animation" id="categoryFilters">
+                <button class="category-btn active" data-category="all">All Products</button>
+                <button class="category-btn" data-category="Protein">Proteins</button>
+                <button class="category-btn" data-category="Creatine">Creatine</button>
+                <button class="category-btn" data-category="Amino Acids">Amino Acids</button>
+                <button class="category-btn" data-category="BCAA">BCAA</button>
+                <button class="category-btn" data-category="Pre-Workout">Pre-Workout</button>
+                <button class="category-btn" data-category="Fat Loss">Fat Loss</button>
+                <button class="category-btn" data-category="Supplements">Supplements</button>
+                <button class="category-btn" data-category="Vitamins">Vitamins</button>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <div class="loading-text" id="loadingState">
+                    <div class="loading-spinner"></div>
+                    Loading products...
+                </div>
+            </div>
+            <div class="no-results" id="noResults" style="display: none;">No products found matching your search</div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section" id="team">
+        <div class="container">
+            <h2 class="section-title scroll-animation">OUR <span class="highlight">TEAM</span></h2>
+            <div class="divider scroll-animation"></div>
+            <p class="team-description scroll-animation">
+                We are a dedicated team of fitness enthusiasts, certified nutritionists, and industry experts with over 50 years of combined experience in sports nutrition and supplement science. Our mission is to provide athletes and fitness enthusiasts with premium-quality supplements that deliver real results. Every product we offer is carefully tested, scientifically formulated, and backed by our commitment to excellence. We believe in transparency, quality, and empowering our customers to achieve their fitness goals through proper nutrition and supplementation.
+            </p>
+            <div class="team-cards">
+                <div class="team-card scroll-animation fade-in-left stagger-1">
+                    <div class="team-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3>Expert Team</h3>
+                    <p>Certified nutritionists and fitness professionals dedicated to your success</p>
+                </div>
+                <div class="team-card scroll-animation scale-in stagger-2">
+                    <div class="team-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                    </div>
+                    <h3>Quality First</h3>
+                    <p>Rigorous testing and highest quality standards for every product</p>
+                </div>
+                <div class="team-card scroll-animation fade-in-right stagger-3">
+                    <div class="team-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3>Real Results</h3>
+                    <p>Science-backed formulations that deliver measurable performance gains</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section scroll-animation fade-in-left">
+                <h3>SUPPLEMENTS</h3>
+                <p>Your trusted source for premium quality supplements</p>
+            </div>
+            <div class="footer-section scroll-animation scale-in stagger-1">
+                <h4>QUICK LINKS</h4>
+                <a href="#">About Us</a>
+                <a href="#">Products</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-section scroll-animation scale-in stagger-2">
+                <h4>SUPPORT</h4>
+                <a href="#">FAQ</a>
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+            </div>
+            <div class="footer-section scroll-animation fade-in-right">
+                <h4>CONTACT</h4>
+                <p>Email: <a href="mailto:musclematrix3099@gmail.com">musclematrix3099@gmail.com</a></p>
+                <p>Phone: +92 347 1666715</p>
+            </div>
+        </div>
+        <div class="footer-bottom scroll-animation">
+            <p>&copy; 2026 Muscle Matrix. All rights reserved.</p>
+        </div>
+        <!-- Social Media Card -->
+        <div class="card scroll-animation scale-in">
+            <a href="https://www.instagram.com/musclem4trix" class="socialContainer containerOne" target="_blank">
+                <svg class="socialSvg" viewBox="0 0 16 16">
+                    <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"></path>
+                </svg>
+            </a>
+            <a href="https://wa.me/923471666715" class="socialContainer containerThree" target="_blank">
+                <svg class="socialSvg" viewBox="0 0 16 16">
+                    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path>
+                </svg>
+            </a>
+            <a href="#" class="socialContainer containerThree">
+                <svg class="socialSvg largeIcon" viewBox="0 0 45 35">
+                    <path d="M30.0793333,40 L30.0793333,27.608 L34.239,27.608 L34.8616667,22.7783333 L30.0793333,22.7783333 L30.0793333,19.695 C30.0793333,18.2966667 30.4676667,17.344 32.4726667,17.344 L35.0303333,17.3426667 L35.0303333,13.0233333 C34.5876667,12.9646667 33.0696667,12.833 31.3036667,12.833 C27.6163333,12.833 25.0923333,15.0836667 25.0923333,19.2166667 L25.0923333,22.7783333 L20.922,22.7783333 L20.922,27.608 L25.0923333,27.608 L25.0923333,40 L30.0793333,40 Z M9.766,40 C8.79033333,40 8,39.209 8,38.234 L8,9.766 C8,8.79033333 8.79033333,8 9.766,8 L38.2336667,8 C39.209,8 40,8.79033333 40,9.766 L40,38.234 C40,39.209 39.209,40 38.2336667,40 L9.766,40 Z" fill="#FFFFFF"></path>
+                </svg>
+            </a>
+            <a href="#" class="socialContainer containerFour">
+                <svg class="socialSvg" viewBox="0 0 16 16">
+                    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path>
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/923471666715?text=Hello%20I%20am%20interested%20in%20your%20supplements" target="_blank" class="Btn" title="Chat with us on WhatsApp">
+        <div class="sign">
+            <svg class="socialSvg" viewBox="0 0 16 16">
+                <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path>
+            </svg>
+        </div>
+        <div class="text">Whatsapp</div>
+    </a>
+
+    <!-- Chatbot Button -->
+    <button class="chatbot-btn" onclick="toggleChat()" title="Chat with our AI assistant">
+        <div class="chatbot-sign">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </div>
+        <div class="chatbot-text">Chat Assistant</div>
+    </button>
+
+    <!-- Chat Modal -->
+    <div id="chatModal" class="chat-modal">
+        <div class="chat-header">
+            <h3>💪 Supplement Assistant</h3>
+            <button class="chat-close" onclick="toggleChat()">×</button>
+        </div>
+        <div id="chatMessages" class="chat-messages">
+            <div class="message bot">👋 Hi there! I'm your personal supplement assistant. Whether you're building muscle, losing fat, or boosting energy, I can help you find the perfect products. What are your fitness goals?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+            <button class="chat-send" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal-overlay" onclick="closeCartModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-btn" onclick="closeCartModal()">×</button>
+            </div>
+
+            <!-- Cart View -->
+            <div id="cartView">
+                <div class="cart-items-list" id="cartItemsList"></div>
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">Rs 0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">Rs 0</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeCartModal()">Continue Shopping</button>
+                    <button class="btn btn-primary" onclick="openCheckout()">Proceed to Checkout</button>
+                </div>
+            </div>
+
+            <!-- Checkout Form -->
+            <div id="checkoutView" class="checkout-form">
+                <h3 style="margin-bottom: 1.5rem; color: #DC143C;">Delivery Information</h3>
+                <form id="checkoutForm" onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" name="address" required placeholder="Enter your delivery address"></textarea>
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Total Amount:</span>
+                            <span id="checkoutTotal">Rs 0</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="backToCart()">Back to Cart</button>
+                        <button type="submit" class="btn btn-primary">Place Order</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Success Message -->
+            <div id="successView" class="success-message">
+                <div class="success-icon">✓</div>
+                <h3>Order Placed Successfully!</h3>
+                <p id="successMessage"></p>
+                <p style="color: #DC143C; font-weight: bold; margin-top: 1rem;">Thank you for your order</p>
+                <button class="btn btn-primary" onclick="closeAndRefresh()" style="margin-top: 1rem;">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api-client.js"></script>
+    <script>
+        const whatsappNumber = '923471666715';
+
+        const products = [
+            { id: 1, name: "100% Beef Aminos 400 Tabs (Universal)", price: 8250, rating: 4.9, reviews: 1200, image: "products%20of%20supplements/beef%20aminos.jpg", category: "Amino Acids", description: "Premium beef amino acids for muscle recovery" },
+            { id: 2, name: "ABE Pump Pre-workout", price: 10250, rating: 4.8, reviews: 1500, image: "products%20of%20supplements/abe%20pump%20preworkout.png", category: "Pre-Workout", description: "Powerful pump formula for intense workouts" },
+            { id: 3, name: "Amino Build 40 Servings (MuscleTech)", price: 11750, rating: 4.7, reviews: 876, image: "products%20of%20supplements/Amino%20Build%2040%20Servings%20By%20MuscleTech.jpg", category: "Amino Acids", description: "Advanced amino acid complex for recovery" },
+            { id: 4, name: "Anabolic Iso Kevin Levrone Whey", price: 23250, rating: 4.6, reviews: 1543, image: "products%20of%20supplements/anabolic%20iso%20kevin%20levrone%20whey%20protein.png", category: "Protein", description: "Premium anabolic whey protein isolate" },
+            { id: 5, name: "Applied Nutrition Beef Protein (Beef-XP)", price: 32750, rating: 4.5, reviews: 654, image: "products%20of%20supplements/Applied%20Nutrition%20Beef%20Protein.png", category: "Protein", description: "Premium beef protein concentrate" },
+            { id: 6, name: "Badass Pump Pre-workout", price: 11250, rating: 4.5, reviews: 1200, image: "products%20of%20supplements/badass%20pump%20preworkout.png", category: "Pre-Workout", description: "Explosive pre-workout formula for intense energy" },
+            { id: 7, name: "BCAA Revolution 30 Servings (MuscleSport)", price: 9250, rating: 4.8, reviews: 1987, image: "products%20of%20supplements/Bcaa%20Revolution%2030%20Servings%20By%20MuscleSport.jpg", category: "BCAA", description: "Complete BCAA formula for muscle recovery" },
+            { id: 8, name: "Beast Pre-workout", price: 8250, rating: 4.7, reviews: 1456, image: "products%20of%20supplements/beast%20pre%20workout.png", category: "Pre-Workout", description: "Intense pre-workout for massive pumps" },
+            { id: 9, name: "Best BCAA 30 Servings (BPI Sports)", price: 7250, rating: 4.9, reviews: 2234, image: "products%20of%20supplements/Best%20Bcaa%2030%20Servings%20By%20Bpi%20Sports.jpg", category: "BCAA", description: "Premium BCAA blend for muscle preservation" },
+            { id: 10, name: "Big Ramy Whey Protein", price: 17250, rating: 4.6, reviews: 987, image: "products%20of%20supplements/big%20rammy%20whey%20protein.png", category: "Protein", description: "Professional-grade whey protein powder" },
+            { id: 11, name: "C4 Pre-workout (30 Servings)", price: 10415, rating: 4.5, reviews: 654, image: "products%20of%20supplements/c4%20pre%20workout.png", category: "Pre-Workout", description: "Legendary pre-workout formula by Cellucor" },
+            { id: 12, name: "Carnivor Beef Protein (4 lbs)", price: 19250, rating: 4.8, reviews: 1567, image: "products%20of%20supplements/Carnivor%20Beef%20Protein.png", category: "Protein", description: "Advanced beef protein isolate formula" },
+            { id: 13, name: "Centrum Men 120 Tabs", price: 5550, rating: 4.5, reviews: 823, image: "products%20of%20supplements/centrum%20men%20120%20tabs.png", category: "Vitamins", description: "Complete multivitamin for men's health" },
+            { id: 14, name: "Centrum Women 50+ 275 Tabs", price: 9250, rating: 4.7, reviews: 1123, image: "products%20of%20supplements/Centrum%20women%2050%2B%20275%20tabs.png", category: "Vitamins", description: "Multivitamin for women 50 and above" },
+            { id: 15, name: "Convict Pre-workout (Condemned Labs)", price: 10750, rating: 4.7, reviews: 1123, image: "products%20of%20supplements/Convict%20Pre%20Workout%20Servings%20By%20Condemned%20labs.jpg", category: "Pre-Workout", description: "Extreme pre-workout for serious athletes" },
+            { id: 16, name: "The Curse! Creatine", price: 6250, rating: 4.8, reviews: 2145, image: "products%20of%20supplements/curse%20creatine.png", category: "Creatine", description: "Pure creatine monohydrate for strength" },
+            { id: 17, name: "Demon BCAA 60 Servings (Insane Labz)", price: 8750, rating: 4.6, reviews: 856, image: "products%20of%20supplements/Demon%20Bcaa%2060%20Servings%20By%20Insane%20Labz.jpg", category: "BCAA", description: "Powerful BCAA formula with maximum servings" },
+            { id: 18, name: "EAA + Hydration 30 Servings (Nutrex)", price: 8250, rating: 4.7, reviews: 1324, image: "products%20of%20supplements/Eaa%20%2B%20Hydration%2030%20Servings%20By%20Nutrex%20Research.jpg", category: "Amino Acids", description: "Complete amino acids with hydration support" },
+            { id: 19, name: "Geasr EAA", price: 8250, rating: 4.7, reviews: 1089, image: "products%20of%20supplements/geaar%20EAA.jpg", category: "Amino Acids", description: "Essential amino acids for recovery" },
+            { id: 20, name: "Gold BCAA (Kevin Levrone)", price: 9250, rating: 4.8, reviews: 1567, image: "products%20of%20supplements/Gold%20Bcaa%20Servings%20By%20Kevin%20Levrone%20Signature%20Series.jpg", category: "BCAA", description: "Premium BCAA blend by Kevin Levrone" },
+            { id: 21, name: "Gold Creatine (Kevin Levrone)", price: 7550, rating: 4.5, reviews: 745, image: "products%20of%20supplements/gold%20creatine.png", category: "Creatine", description: "Premium gold standard creatine formula" },
+            { id: 22, name: "Gold L-Carnitine (Kevin Levrone)", price: 6250, rating: 4.6, reviews: 923, image: "products%20of%20supplements/Gold%20L-Carnitine%20Tablets%20By%20Kevin%20Levrone%20Signature%20Series.jpg", category: "Fat Loss", description: "L-Carnitine for energy and fat metabolism" },
+            { id: 23, name: "Hardcore BCAAs", price: 7750, rating: 4.8, reviews: 1456, image: "products%20of%20supplements/hardcore%20BCAAS.png", category: "BCAA", description: "Intense BCAA formula for muscle preservation" },
+            { id: 24, name: "Impact Creatine 1kg (MyProtein)", price: 14250, rating: 4.7, reviews: 1456, image: "products%20of%20supplements/Impact%20Creatine%201kg%20By%20MyProtein.jpg", category: "Creatine", description: "Professional creatine monohydrate powder" },
+            { id: 25, name: "Anabolic Prime Pro Whey (Kevin Levrone)", price: 23105, rating: 4.7, reviews: 1345, image: "products%20of%20supplements/Kevin%20Levrone%20Anabolic%20Prime%20Pro%20Whey.png", category: "Protein", description: "Professional whey protein by Kevin Levrone" },
+            { id: 26, name: "King Whey (Ronnie Coleman)", price: 18250, rating: 4.8, reviews: 1834, image: "products%20of%20supplements/king%20whey%20ronnie%20coleman.png", category: "Protein", description: "Premium whey protein by Ronnie Coleman" },
+            { id: 27, name: "KL-Gold-Whey 2kg", price: 19250, rating: 4.9, reviews: 1876, image: "products%20of%20supplements/KL-gold-whey-2kg.png", category: "Protein", description: "Premium gold whey protein 2kg" },
+            { id: 28, name: "Madness Pre-workout (Mutant)", price: 8750, rating: 4.6, reviews: 1234, image: "products%20of%20supplements/madness%20preworkout.png", category: "Pre-Workout", description: "Insane pre-workout energy formula" },
+            { id: 29, name: "Mammoth Pump Pre-workout", price: 10250, rating: 4.6, reviews: 1123, image: "products%20of%20supplements/mammoth%20pump%20pre%20workout.png", category: "Pre-Workout", description: "Massive pump formula for intense training" },
+            { id: 30, name: "Mega Sport Creatine", price: 5750, rating: 4.7, reviews: 1123, image: "products%20of%20supplements/mega%20sport%20creatine.jpg", category: "Creatine", description: "Pure creatine for strength gains" },
+            { id: 31, name: "MuscleTech Fish Oils", price: 5250, rating: 4.5, reviews: 867, image: "products%20of%20supplements/Muscle%20Tech%20Fish%20Oils.jpg", category: "Supplements", description: "Omega-3 fish oil by MuscleTech" },
+            { id: 32, name: "Nitro-Tech Whey Protein (4 lbs)", price: 19250, rating: 4.8, reviews: 1789, image: "products%20of%20supplements/Muscle%20Tech%20Nitro%20Tech%20Whey%20Protein.JPG", category: "Protein", description: "Advanced whey protein by MuscleTech" },
+            { id: 33, name: "MuscleTech Platinum Multi Vitamin", price: 5250, rating: 4.6, reviews: 945, image: "products%20of%20supplements/Muscle%20Tech%20Platinum%20Multi%20Vitamin.png", category: "Vitamins", description: "Complete multivitamin formula" },
+            { id: 34, name: "MuscleTech ISO Whey (5 lbs)", price: 24250, rating: 4.9, reviews: 2341, image: "products%20of%20supplements/Muscletech%20ISO%20Whey%205lb.png", category: "Protein", description: "High-quality whey protein isolate by MuscleTech" },
+            { id: 35, name: "Nutrex EAA+", price: 7750, rating: 4.7, reviews: 1456, image: "products%20of%20supplements/nutrex%20eaa%2B.jpg", category: "Amino Acids", description: "Enhanced amino acids with hydration" },
+            { id: 36, name: "One Raw Creatine 100 Servings (ZooMad)", price: 11250, rating: 4.7, reviews: 1289, image: "products%20of%20supplements/One%20Raw%20Creatine%20100%20Servings%20By%20ZooMadLabs.jpg", category: "Creatine", description: "Pure raw creatine with maximum servings" },
+            { id: 37, name: "Outlift Burn Pre-workout", price: 12250, rating: 4.5, reviews: 834, image: "products%20of%20supplements/outlift%20burn%20pre%20workout.png", category: "Pre-Workout", description: "Thermogenic pre-workout formula" },
+            { id: 38, name: "Outrage Pre-workout", price: 9250, rating: 4.6, reviews: 1567, image: "products%20of%20supplements/outrage%20pre%20workout.png", category: "Pre-Workout", description: "Extreme energy pre-workout formula" },
+            { id: 39, name: "Platinum 100% EAA (MuscleTech)", price: 9250, rating: 4.8, reviews: 1723, image: "products%20of%20supplements/Platinum%20100%20Percent%20Eaa%2030%20Servings%20By%20MuscleTech.jpg", category: "Amino Acids", description: "Complete essential amino acid formula" },
+            { id: 40, name: "ProScience Whey", price: 16250, rating: 4.8, reviews: 1567, image: "products%20of%20supplements/Proscience%20Whey.JPG", category: "Protein", description: "Professional science-backed whey protein" },
+            { id: 41, name: "Psychotic Pre-workout (Insane Labz)", price: 11749, rating: 4.9, reviews: 1998, image: "products%20of%20supplements/psychotic%20preworkout.jpg", category: "Pre-Workout", description: "Extreme pre-workout formula" },
+            { id: 42, name: "Pump Extreme Pre-workout", price: 9750, rating: 4.7, reviews: 1234, image: "products%20of%20supplements/pump%20extreme%20pre%20workout.jpeg", category: "Pre-Workout", description: "Powerful pump pre-workout formula" },
+            { id: 43, name: "R1 BCAA 30 Servings (Rule1)", price: 7750, rating: 4.7, reviews: 1456, image: "products%20of%20supplements/R1%20Bcaas%2030%20Servings%20By%20Rule1%20Proteins.png", category: "BCAA", description: "Premium BCAA formula by Rule1" },
+            { id: 44, name: "R1 Essential Amino 30 Servings (Rule1)", price: 8250, rating: 4.9, reviews: 1987, image: "products%20of%20supplements/R1%20Essential%20Amino9%2030%20Servings%20By%20Rule1%20Proteins.jpg", category: "Amino Acids", description: "Complete 9 essential amino acid complex" },
+            { id: 45, name: "RC Fish Oil 120 Softgels", price: 5750, rating: 4.6, reviews: 945, image: "products%20of%20supplements/RC%20Fish%20Oil%20120%20SoftGels.png", category: "Supplements", description: "Omega-3 fish oil for joint and heart health" },
+            { id: 46, name: "Red Rex BCAA 30 Servings (Big Ramy)", price: 8250, rating: 4.8, reviews: 1634, image: "products%20of%20supplements/Red%20Rex%20Bcaa%2030%20Servings%20By%20Big%20Ramy%20Labs.jpg", category: "BCAA", description: "Premium BCAA by Big Ramy Labs" },
+            { id: 47, name: "Ronnie Coleman Creatine XS", price: 7250, rating: 4.9, reviews: 1234, image: "products%20of%20supplements/ronnie%20creatine.png", category: "Creatine", description: "Professional creatine by Ronnie Coleman" },
+            { id: 48, name: "Shaaboom Pump Pre-workout", price: 11250, rating: 4.6, reviews: 1089, image: "products%20of%20supplements/shaaboom%20pump%20preworkout.jpg", category: "Pre-Workout", description: "Explosive pump pre-workout formula" },
+            { id: 49, name: "Superior 14 Ripped Whey 2kg", price: 18750, rating: 4.7, reviews: 1123, image: "products%20of%20supplements/Superior%2014%20Ripped%20Whey%202kg.png", category: "Protein", description: "Lean whey protein formula for cutting" },
+            { id: 50, name: "Total War Black Ops Pre-workout", price: 13250, rating: 4.8, reviews: 1845, image: "products%20of%20supplements/ttoal%20war%20black%20ops%20pre%20workout.png", category: "Pre-Workout", description: "Black ops pre-workout for extreme performance" },
+            { id: 51, name: "Xtend EAA 30 Servings (Scivation)", price: 9250, rating: 4.9, reviews: 2156, image: "products%20of%20supplements/Xtend%20Eaa%20Essential%20Amino%20acids%2040%20Servings%20By%20Scivation.jpg", category: "Amino Acids", description: "Premium amino acid formula by Scivation" },
+            { id: 52, name: "Xtend Original BCAA (30 Servings)", price: 8550, rating: 4.9, reviews: 2145, image: "products%20of%20supplements/XTEND%20Orignal%20BCAAS.jpg", category: "BCAA", description: "Original BCAA formula by XTEND" }
+        ];
+
+        // Cart Management
+        function getCart() {
+            const cart = localStorage.getItem('cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function addToCart(productId) {
+            const cart = getCart();
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ id: productId, qty: 1 });
+            }
+            saveCart(cart);
+            alert('Product added to cart!');
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const total = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCount').textContent = total;
+        }
+
+        function getProductById(id) {
+            return products.find(p => p.id === id);
+        }
+
+        function updateQuantity(productId, qty) {
+            const cart = getCart();
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.qty = qty;
+                if (qty <= 0) {
+                    cart = cart.filter(i => i.id !== productId);
+                }
+                saveCart(cart);
+                renderCart();
+            }
+        }
+
+        function removeFromCart(productId) {
+            let cart = getCart();
+            cart = cart.filter(i => i.id !== productId);
+            saveCart(cart);
+            renderCart();
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            const container = document.getElementById('cartItemsList');
+            let total = 0;
+
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="empty-cart-msg">Your cart is empty</div>';
+                document.getElementById('subtotal').textContent = 'Rs 0';
+                document.getElementById('total').textContent = 'Rs 0';
+                document.getElementById('checkoutTotal').textContent = 'Rs 0';
+                return;
+            }
+
+            cart.forEach(item => {
+                const product = getProductById(item.id);
+                if (!product) return;
+                const itemTotal = product.price * item.qty;
+                total += itemTotal;
+
+                const cartItemHtml = `
+                    <div class="cart-item-row">
+                        <img src="${product.image}" alt="${product.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${product.name}</div>
+                            <div class="cart-item-price">Rs ${product.price}</div>
+                        </div>
+                        <div class="qty-container">
+                            <button class="qty-btn" onclick="updateQuantity(${product.id}, ${item.qty - 1})">-</button>
+                            <span style="min-width: 30px; text-align: center;">${item.qty}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${product.id}, ${item.qty + 1})">+</button>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${product.id})">Remove</button>
+                        <div style="min-width: 100px; text-align: right; font-weight: bold;">Rs ${itemTotal}</div>
+                    </div>
+                `;
+                container.innerHTML += cartItemHtml;
+            });
+
+            document.getElementById('subtotal').textContent = 'Rs ' + total;
+            document.getElementById('total').textContent = 'Rs ' + total;
+            document.getElementById('checkoutTotal').textContent = 'Rs ' + total;
+        }
+
+        function openCartModal() {
+            renderCart();
+            document.getElementById('cartModal').classList.add('active');
+            document.getElementById('cartView').style.display = 'block';
+            document.getElementById('checkoutView').classList.remove('active');
+            document.getElementById('successView').classList.remove('active');
+        }
+
+        function closeCartModal(event) {
+            if (event && event.target.id !== 'cartModal') return;
+            document.getElementById('cartModal').classList.remove('active');
+        }
+
+        function openCheckout() {
+            document.getElementById('cartView').style.display = 'none';
+            document.getElementById('checkoutView').classList.add('active');
+        }
+
+        function backToCart() {
+            document.getElementById('cartView').style.display = 'block';
+            document.getElementById('checkoutView').classList.remove('active');
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('fullName').value;
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const address = document.getElementById('address').value;
+            const cart = getCart();
+
+            if (!fullName || !phoneNumber || !address || cart.length === 0) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            // Show success message
+            const total = cart.reduce((sum, item) => sum + (getProductById(item.id).price * item.qty), 0);
+            const successMsg = `Order for ${fullName} has been placed successfully! Total: Rs ${total}. We will contact you at ${phoneNumber} for delivery confirmation.`;
+
+            document.getElementById('successMessage').textContent = successMsg;
+            document.getElementById('cartView').style.display = 'none';
+            document.getElementById('checkoutView').classList.remove('active');
+            document.getElementById('successView').classList.add('active');
+        }
+
+        function closeAndRefresh() {
+            localStorage.removeItem('cart');
+            updateCartCount();
+            closeCartModal();
+            // Reset filters and render all products
+            currentCategory = 'all';
+            currentSearchTerm = '';
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector('[data-category="all"]').classList.add('active');
+            renderProducts();
+            document.getElementById('checkoutForm').reset();
+        }
+
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                stars += i <= Math.floor(rating) ? '<span class="star">★</span>' : '<span class="star empty">★</span>';
+            }
+            return stars;
+        }
+
+        // Global variables for filtering
+        let currentCategory = 'all';
+        let currentSearchTerm = '';
+
+        function renderProducts(productsToRender = products) {
+            const grid = document.getElementById('productsGrid');
+            const noResults = document.getElementById('noResults');
+            const loadingState = document.getElementById('loadingState');
+
+            // Hide loading state
+            if (loadingState) {
+                loadingState.style.display = 'none';
+            }
+
+            grid.innerHTML = '';
+
+            if (productsToRender.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            }
+
+            noResults.style.display = 'none';
+
+            productsToRender.forEach((product, index) => {
+                const staggerClass = `stagger-${(index % 9) + 1}`;
+                const productCard = `
+                    <div class="product-card scroll-animation scale-in ${staggerClass}">
+                        <div class="product-image-container">
+                            <img src="${product.image}" alt="${product.name}" class="product-image" loading="lazy" onerror="this.src='placeholder.jpg'; this.alt='Product image not available'">
+                            <button class="wishlist-btn" aria-label="Add to wishlist">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">${product.name}</h3>
+                            <div class="product-rating">
+                                <div class="stars">${generateStars(product.rating)}</div>
+                                <span class="rating-text">${product.rating} (${product.reviews})</span>
+                            </div>
+                            <div class="product-footer">
+                                <span class="product-price">Rs ${product.price}</span>
+                                <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += productCard;
+            });
+
+            // Trigger scroll animations for newly rendered products
+            setTimeout(checkScrollAnimation, 100);
+        }
+
+        function filterProducts() {
+            let filtered = products;
+
+            // Apply category filter
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+
+            // Apply search filter
+            if (currentSearchTerm.trim() !== '') {
+                filtered = filtered.filter(p =>
+                    p.name.toLowerCase().includes(currentSearchTerm.toLowerCase()) ||
+                    p.category.toLowerCase().includes(currentSearchTerm.toLowerCase()) ||
+                    p.description.toLowerCase().includes(currentSearchTerm.toLowerCase())
+                );
+            }
+
+            renderProducts(filtered);
+        }
+
+        function searchProducts(query) {
+            currentSearchTerm = query;
+            filterProducts();
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+            
+            filterProducts();
+        }
+
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Scroll Animation Functionality
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        function checkScrollAnimation() {
+            const animatedElements = document.querySelectorAll('.scroll-animation');
+            animatedElements.forEach(element => {
+                if (isElementInViewport(element)) {
+                    element.classList.add('animate');
+                }
+            });
+        }
+
+        function animateOnScroll() {
+            // Trigger animations on page load for elements already in view
+            checkScrollAnimation();
+            
+            // Add scroll event listener
+            window.addEventListener('scroll', checkScrollAnimation);
+        }
+
+        // Initialize
+        renderProducts();
+        updateCartCount();
+        animateOnScroll(); // Add this line
+
+        // Add event listeners for category buttons
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                filterByCategory(e.target.dataset.category);
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchProducts(e.target.value);
+        });
+
+        // Close modal when clicking overlay
+        document.getElementById('cartModal').addEventListener('click', closeCartModal);
+
+        // Chatbot functionality
+        let chatState = 'initial';
+
+        function toggleChat() {
+            const modal = document.getElementById('chatModal');
+            modal.classList.toggle('active');
+        }
+
+        function addMessage(text, sender) {
+            const messages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.textContent = text;
+            messages.appendChild(messageDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function addQuickReplies(replies) {
+            // Remove existing quick replies
+            const existingReplies = document.querySelector('.quick-replies');
+            if (existingReplies) {
+                existingReplies.remove();
+            }
+            
+            const messages = document.getElementById('chatMessages');
+            const repliesDiv = document.createElement('div');
+            repliesDiv.className = 'quick-replies';
+            
+            replies.forEach(reply => {
+                const button = document.createElement('button');
+                button.className = 'quick-reply';
+                button.textContent = reply.text;
+                button.onclick = () => {
+                    addMessage(reply.text, 'user');
+                    setTimeout(() => handleUserMessage(reply.text), 500);
+                    repliesDiv.remove();
+                };
+                repliesDiv.appendChild(button);
+            });
+            
+            messages.appendChild(repliesDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function handleUserMessage(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (chatState === 'initial') {
+                if (lowerMessage.includes('muscle') || lowerMessage.includes('gain') || lowerMessage.includes('build') || lowerMessage.includes('protein')) {
+                    addMessage("Great! For muscle building, I recommend our premium whey proteins and creatine. Here are some top picks:", 'bot');
+                    const muscleProducts = products.filter(p => 
+                        p.category === 'Protein' || p.category === 'Creatine'
+                    ).slice(0, 3);
+                    
+                    muscleProducts.forEach(product => {
+                        addMessage(`💪 ${product.name} - Rs ${product.price}`, 'bot');
+                    });
+                    
+                    setTimeout(() => {
+                        addQuickReplies([
+                            { text: "🛒 Add to cart" },
+                            { text: "📋 More options" },
+                            { text: "🎯 Different goal" }
+                        ]);
+                    }, 1000);
+                    chatState = 'muscle_gain';
+                } else if (lowerMessage.includes('fat') || lowerMessage.includes('lose') || lowerMessage.includes('weight') || lowerMessage.includes('cut')) {
+                    addMessage("Perfect! For fat loss, focus on thermogenic pre-workouts and fat burners. Check these out:", 'bot');
+                    const fatLossProducts = products.filter(p => 
+                        p.category === 'Fat Loss' || p.category === 'Pre-Workout'
+                    ).slice(0, 3);
+                    
+                    fatLossProducts.forEach(product => {
+                        addMessage(`🔥 ${product.name} - Rs ${product.price}`, 'bot');
+                    });
+                    
+                    setTimeout(() => {
+                        addQuickReplies([
+                            { text: "🛒 Add to cart" },
+                            { text: "📋 More options" },
+                            { text: "🎯 Different goal" }
+                        ]);
+                    }, 1000);
+                    chatState = 'fat_loss';
+                } else if (lowerMessage.includes('energy') || lowerMessage.includes('pre') || lowerMessage.includes('workout')) {
+                    addMessage("Awesome! Pre-workouts are perfect for boosting energy and performance. Here are our best sellers:", 'bot');
+                    const preWorkoutProducts = products.filter(p => 
+                        p.category === 'Pre-Workout'
+                    ).slice(0, 3);
+                    
+                    preWorkoutProducts.forEach(product => {
+                        addMessage(`⚡ ${product.name} - Rs ${product.price}`, 'bot');
+                    });
+                    
+                    setTimeout(() => {
+                        addQuickReplies([
+                            { text: "🛒 Add to cart" },
+                            { text: "📋 More options" },
+                            { text: "🎯 Different goal" }
+                        ]);
+                    }, 1000);
+                    chatState = 'energy';
+                } else if (lowerMessage.includes('recovery') || lowerMessage.includes('bcaa') || lowerMessage.includes('amino')) {
+                    addMessage("Excellent choice! BCAAs and amino acids are crucial for recovery. These are highly rated:", 'bot');
+                    const recoveryProducts = products.filter(p => 
+                        p.category === 'BCAA' || p.category === 'Amino Acids'
+                    ).slice(0, 3);
+                    
+                    recoveryProducts.forEach(product => {
+                        addMessage(`🔄 ${product.name} - Rs ${product.price}`, 'bot');
+                    });
+                    
+                    setTimeout(() => {
+                        addQuickReplies([
+                            { text: "🛒 Add to cart" },
+                            { text: "📋 More options" },
+                            { text: "🎯 Different goal" }
+                        ]);
+                    }, 1000);
+                    chatState = 'recovery';
+                } else {
+                    addMessage("I'd love to help you find the perfect supplements! What are your fitness goals?", 'bot');
+                    addQuickReplies([
+                        { text: "🏋️ Build muscle" },
+                        { text: "🔥 Lose fat" },
+                        { text: "⚡ Boost energy" },
+                        { text: "🔄 Improve recovery" }
+                    ]);
+                }
+            } else if (chatState === 'muscle_gain' || chatState === 'fat_loss' || chatState === 'energy' || chatState === 'recovery') {
+                if (lowerMessage.includes('add') || lowerMessage.includes('cart')) {
+                    addMessage("Great! I've added some recommended products to your cart. You can view them in the cart icon above.", 'bot');
+                    // Add a sample product to cart as example
+                    const sampleProduct = products.find(p => p.category === (chatState === 'muscle_gain' ? 'Protein' : chatState === 'fat_loss' ? 'Fat Loss' : 'Pre-Workout'));
+                    if (sampleProduct) {
+                        addToCart(sampleProduct.id);
+                    }
+                    chatState = 'added_to_cart';
+                } else if (lowerMessage.includes('more') || lowerMessage.includes('options')) {
+                    addMessage("Here are more options in this category:", 'bot');
+                    const categoryMap = {
+                        'muscle_gain': ['Protein', 'Creatine'],
+                        'fat_loss': ['Fat Loss', 'Pre-Workout'],
+                        'energy': ['Pre-Workout'],
+                        'recovery': ['BCAA', 'Amino Acids']
+                    };
+                    
+                    const categories = categoryMap[chatState];
+                    const moreProducts = products.filter(p => categories.includes(p.category)).slice(3, 6);
+                    
+                    moreProducts.forEach(product => {
+                        addMessage(`⭐ ${product.name} - Rs ${product.price}`, 'bot');
+                    });
+                } else if (lowerMessage.includes('different') || lowerMessage.includes('goal')) {
+                    addMessage("No problem! What other goals do you have?", 'bot');
+                    addQuickReplies([
+                        { text: "🏋️ Build muscle" },
+                        { text: "🔥 Lose fat" },
+                        { text: "⚡ Boost energy" },
+                        { text: "🔄 Improve recovery" }
+                    ]);
+                    chatState = 'initial';
+                } else {
+                    addMessage("Would you like me to add these to your cart or show you more options?", 'bot');
+                    addQuickReplies([
+                        { text: "🛒 Add to cart" },
+                        { text: "📋 More options" },
+                        { text: "🎯 Different goal" }
+                    ]);
+                }
+            } else {
+                // General responses
+                if (lowerMessage.includes('help') || lowerMessage.includes('what')) {
+                    addMessage("I can help you find supplements based on your goals! Tell me what you're trying to achieve.", 'bot');
+                    addQuickReplies([
+                        { text: "🏋️ Build muscle" },
+                        { text: "🔥 Lose fat" },
+                        { text: "⚡ Boost energy" },
+                        { text: "🔄 Improve recovery" }
+                    ]);
+                    chatState = 'initial';
+                } else if (lowerMessage.includes('price') || lowerMessage.includes('cost')) {
+                    addMessage("Our supplements range from Rs 1,499 to Rs 9,999. Most popular products are between Rs 2,000-4,000. What type are you interested in?", 'bot');
+                } else if (lowerMessage.includes('shipping') || lowerMessage.includes('delivery')) {
+                    addMessage("We offer free shipping on orders over Rs 5,000. Standard delivery takes 2-3 business days within Pakistan.", 'bot');
+                } else {
+                    addMessage("I'm here to help with supplement recommendations! What fitness goals are you working towards?", 'bot');
+                    addQuickReplies([
+                        { text: "🏋️ Build muscle" },
+                        { text: "🔥 Lose fat" },
+                        { text: "⚡ Boost energy" },
+                        { text: "🔄 Improve recovery" }
+                    ]);
+                    chatState = 'initial';
+                }
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage(message, 'user');
+                input.value = '';
+                
+                setTimeout(() => handleUserMessage(message), 500);
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+</html>
